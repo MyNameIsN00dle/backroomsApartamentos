@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backrooms — Departamentos a precios economicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div class="ceiling-light" aria-hidden="true"></div>
+
+  <header>
+    <div class="logo-wrapper">
+      <!-- Logotipo fiel al boceto: Texto "Backrooms" con textura de papel tapiz oliva y borde oscuro -->
+      <svg class="logo-svg" viewBox="0 0 1000 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backrooms">
+        <defs>
+          <pattern id="wallpaperPattern" width="24" height="36" patternUnits="userSpaceOnUse">
+            <rect width="24" height="36" fill="#b7b68a" />
+            <path d="M0 0 H24 M0 18 H24" stroke="#a4a377" stroke-width="1" />
+            <path d="M6 12 L12 5 L18 12 M6 30 L12 23 L18 30" fill="none" stroke="#8e8e62" stroke-width="2" />
+            <circle cx="12" cy="15" r="1.5" fill="#8e8e62" />
+            <circle cx="12" cy="33" r="1.5" fill="#8e8e62" />
+          </pattern>
+        </defs>
+        <text
+          x="500"
+          y="145"
+          text-anchor="middle"
+          font-family="'Inter', 'Arial Black', sans-serif"
+          font-weight="900"
+          font-size="162"
+          letter-spacing="-3"
+          fill="url(#wallpaperPattern)"
+          stroke="#4f5228"
+          stroke-width="6"
+          paint-order="stroke fill"
+        >Backrooms</text>
+      </svg>
+    </div>
+
+    <p class="subtitle">Departamentos a precios economicos</p>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-target="cotizar">Cotizar</button>
+      <button class="nav-btn" data-target="apartamentos">Conozca nuestros apartamentos</button>
+      <button class="nav-btn" data-target="agentes">Hable con nuestros agentes</button>
+      <button class="nav-btn" data-target="info">Información sobre los backrooms</button>
+      <button class="nav-btn snake-trigger" id="openSnakeBtn">🐍 Jugar Snake</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. COTIZAR -->
+    <section id="cotizar" class="section-panel active">
+      <h2 class="section-title">Cotizar su espacio liminal</h2>
+      <p class="section-desc">Calcule su renta mensual sin avales bancarios ni salida garantizada. Precios congelados en el tiempo.</p>
+
+      <div class="quote-grid">
+        <div>
+          <div class="form-group">
+            <label for="levelSelect">Nivel residencial</label>
+            <select id="levelSelect">
+              <option value="120">Nivel 0 — El Lobby Amarillo ($120 USD/mes)</option>
+              <option value="185">Nivel 1 — Zona Habitable ($185 USD/mes)</option>
+              <option value="260">Nivel 4 — Oficinas Abandonadas ($260 USD/mes)</option>
+              <option value="490">Nivel 11 — La Ciudad Infinita ($490 USD/mes)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="areaRange">Superficie aparente: <span id="areaVal">45</span> m² (puede expandirse solo)</label>
+            <input type="range" id="areaRange" min="20" max="200" value="45" />
+          </div>
+
+          <div class="form-group">
+            <label>Extras de supervivencia</label>
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input type="checkbox" class="addon" value="25" checked />
+                <span>Suministro semanal de Agua de Almendras (+$25)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" class="addon" value="40" />
+                <span>Silenciador de zumbido fluorescente (+$40)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" class="addon" value="65" />
+                <span>Seguro contra entidades hostiles (+$65)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-result-card">
+          <div>
+            <span class="badge">PRESUPUESTO ESTIMADO</span>
+            <div class="price-tag" id="totalPrice">$167 / mes</div>
+            <p class="section-desc" id="quoteSummary" style="margin-bottom: 12px;">
+              Incluye alfombra húmeda recién aspirada, iluminación 24/7 y acceso a pasillos infinitos.
+            </p>
+          </div>
+          <button class="cta-btn" id="reserveBtn">Apartar departamento ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONOZCA NUESTROS APARTAMENTOS -->
+    <section id="apartamentos" class="section-panel">
+      <h2 class="section-title">Conozca nuestros apartamentos</h2>
+      <p class="section-desc">Unidades listas para habitar en los sectores más estables de nuestra red dimensional.</p>
+
+      <div class="apartments-grid">
+        <article class="apt-card">
+          <div class="apt-visual level0">
+            <span class="badge">NIVEL 0 • DISPONIBLE</span>
+          </div>
+          <div class="apt-body">
+            <div>
+              <h3>Estudio Monocromo Clásico</h3>
+              <p>Papel tapiz amarillo vintage, iluminación fluorescente constante y acústica envolvente. Ideal para quienes buscan aislamiento total.</p>
+            </div>
+            <div class="apt-footer">
+              <strong>$120 / mes</strong>
+              <button class="nav-btn" onclick="selectLevelAndQuote('120')">Cotizar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apt-card">
+          <div class="apt-visual level1">
+            <span class="badge">NIVEL 1 • POPULAR</span>
+          </div>
+          <div class="apt-body">
+            <div>
+              <h3>Loft Industrial Concreto</h3>
+              <p>Amplios espacios con cajas de suministros aleatorias que aparecen cada martes. Excelente ventilación y electricidad estable.</p>
+            </div>
+            <div class="apt-footer">
+              <strong>$185 / mes</strong>
+              <button class="nav-btn" onclick="selectLevelAndQuote('185')">Cotizar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apt-card">
+          <div class="apt-visual level4">
+            <span class="badge">NIVEL 4 • SEGURO</span>
+          </div>
+          <div class="apt-body">
+            <div>
+              <h3>Suite Ejecutiva Panorámica</h3>
+              <p>Vistas a una lluvia eterna tras ventanas blindadas. Cuenta con máquinas expendedoras funcionales y baja presencia de entidades.</p>
+            </div>
+            <div class="apt-footer">
+              <strong>$260 / mes</strong>
+              <button class="nav-btn" onclick="selectLevelAndQuote('260')">Cotizar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. HABLE CON NUESTROS AGENTES -->
+    <section id="agentes" class="section-panel">
+      <h2 class="section-title">Hable con nuestros agentes</h2>
+      <p class="section-desc">Seleccione a uno de nuestros asesores certificados para resolver sus dudas sobre contratos y rutas seguras.</p>
+
+      <div class="agents-layout">
+        <div class="agents-cards">
+          <!-- Agente 1: Capitán Barnaby -->
+          <div class="agent-card selected" data-agent="pirata">
+            <div class="agent-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#232015"/>
+                <path d="M15 95 Q20 62 35 60 L65 60 Q80 62 85 95 Z" fill="#4f837f"/>
+                <path d="M33 60 L67 60 L63 95 L37 95 Z" fill="#c9b458"/>
+                <path d="M48 62 Q54 74 49 88" stroke="#63261d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="35" y="84" width="30" height="7" fill="#181818"/>
+                <rect x="46" y="83" width="8" height="9" fill="none" stroke="#d4af37" stroke-width="2"/>
+                <ellipse cx="50" cy="44" rx="13" ry="16" fill="#5e3a28"/>
+                <path d="M38 45 Q50 63 62 45 Q60 58 50 59 Q40 58 38 45 Z" fill="#1b1613"/>
+                <circle cx="45" cy="41" r="2.6" fill="#fff"/>
+                <circle cx="45" cy="41" r="1.2" fill="#000"/>
+                <circle cx="55" cy="41" r="2.6" fill="#fff"/>
+                <circle cx="55" cy="41" r="1.2" fill="#000"/>
+                <path d="M22 33 Q50 14 78 33 Q65 20 50 10 Q35 20 22 33 Z" fill="#3a281c"/>
+                <path d="M24 33 Q50 26 76 33 Q64 38 50 35 Q36 38 24 33 Z" fill="#2a1c12"/>
+              </svg>
+            </div>
+            <div class="agent-info">
+              <h3>Capitán Barnaby</h3>
+              <div class="agent-role">ESPECIALISTA EN NIVELES PROFUNDOS</div>
+              <p class="agent-bio">"Llevo aquí desde 1742. Conozco cada pasillo, cada puerta falsa y dónde esconderse cuando parpadean las luces."</p>
+            </div>
+          </div>
+
+          <!-- Agente 2: Sofía Liminal -->
+          <div class="agent-card" data-agent="sofia">
+            <div class="agent-avatar">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#2b291d"/>
+                <path d="M28 45 Q28 18 50 18 Q72 18 72 45 L75 75 L25 75 Z" fill="#5a3e28"/>
+                <path d="M22 95 Q25 63 40 60 L60 60 Q75 63 78 95 Z" fill="#eceae0"/>
+                <circle cx="36" cy="75" r="7" fill="#d9c359" opacity="0.75"/>
+                <circle cx="62" cy="78" r="8" fill="#d9c359" opacity="0.75"/>
+                <circle cx="48" cy="84" r="6" fill="#8b9094" opacity="0.65"/>
+                <rect x="45" y="54" width="10" height="10" fill="#d8a484"/>
+                <ellipse cx="50" cy="41" rx="13" ry="16" fill="#e2b091"/>
+                <path d="M44 47 Q50 53 56 47 Z" fill="#ffffff"/>
+                <circle cx="45" cy="39" r="1.6" fill="#2c1d13"/>
+                <circle cx="55" cy="39" r="1.6" fill="#2c1d13"/>
+              </svg>
+            </div>
+            <div class="agent-info">
+              <h3>Sofía Liminal</h3>
+              <div class="agent-role">ASESORA COMERCIAL Y CONTRATOS</div>
+              <p class="agent-bio">"¡Hola! Te ayudo a encontrar el departamento más luminoso, económico y libre de entidades para tu nueva vida."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-header">
+            <span id="chatAgentName">En línea: Capitán Barnaby</span>
+            <span style="font-size: 0.78rem; color: #9ab856;">● Señal estable</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg agent">¡Arrr! Bienvenido a Inmobiliaria Backrooms. ¿Buscas un rincón económico en el Nivel 0 o prefieres algo lejos de los Sabuesos?</div>
+          </div>
+          <form class="chat-input-area" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Escribe tu consulta aquí..." required />
+            <button type="submit" class="cta-btn">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INFORMACIÓN SOBRE LOS BACKROOMS -->
+    <section id="info" class="section-panel">
+      <h2 class="section-title">Información sobre los backrooms</h2>
+      <p class="section-desc">Manual básico de convivencia y física no-euclidiana para nuevos inquilinos.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>¿Cómo llegar (Noclip)?</h4>
+          <p>Basta con tropezar fuera de los límites de la realidad en zonas mal renderizadas. Nuestro equipo de recepción lo recibirá con un contrato listo para firmar.</p>
+        </div>
+        <div class="info-card">
+          <h4>Agua de Almendras</h4>
+          <p>Recurso vital incluido en nuestros planes premium. Mantiene la cordura, hidrata y sirve como moneda de cambio en los pasillos comerciales.</p>
+        </div>
+        <div class="info-card">
+          <h4>Reglas de Convivencia</h4>
+          <p>No siga voces conocidas detrás de paredes falsas, no apague las luces fluorescentes y reporte cualquier puerta que no estaba allí ayer.</p>
+        </div>
+        <div class="info-card">
+          <h4>Garantía de Espacio</h4>
+          <p>Con más de 600 millones de millas cuadradas segmentadas aleatoriamente, jamás tendrá problemas de vecinos ruidosos al otro lado del muro.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL VIDEOJUEGO SNAKE -->
+  <div class="modal-overlay" id="snakeModal" role="dialog" aria-modal="true" aria-label="Minijuego Snake Backrooms">
+    <div class="snake-modal">
+      <div class="snake-header">
+        <h3>🐍 SNAKE: NIVEL 0</h3>
+        <button class="close-modal" id="closeSnakeBtn" aria-label="Cerrar juego">✕</button>
+      </div>
+      <div class="score-bar">
+        <span>AGUA ALMENDRAS: <strong id="snakeScore">0</strong></span>
+        <span>RÉCORD: <strong id="snakeHigh">0</strong></span>
+      </div>
+      <canvas id="snakeCanvas" width="360" height="360"></canvas>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+        Usa las flechas del teclado, WASD o los botones inferiores.
+      </p>
+      <div class="mobile-controls">
+        <div></div>
+        <button class="d-btn" data-dir="UP">▲</button>
+        <div></div>
+        <button class="d-btn" data-dir="LEFT">◀</button>
+        <button class="d-btn" data-dir="DOWN">▼</button>
+        <button class="d-btn" data-dir="RIGHT">▶</button>
+      </div>
+      <button class="cta-btn" id="restartSnakeBtn" style="margin-top: 12px; width: 100%;">Reiniciar Partida</button>
+    </div>
+  </div>
+
+  <footer>
+    Backrooms Bienes Raíces • Más de 600 millones de millas cuadradas disponibles • Sin reembolsos tras hacer noclip.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
